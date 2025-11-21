@@ -1,0 +1,21 @@
+<p>Lista de Bicicletas</p>
+
+@for (item of items; track item.id) {
+<div class="card">c
+<img src="assets/image/bicicleta3.png" class="bici-img" alt="Bici">
+
+  <div class="container">
+    <h4><b>{{ item.marca }}</b></h4>
+    <p>Tipo: {{ item.tipo }}</p>
+    <p>Precio: {{ item.precio }} Bs</p>
+    <p>Disponible: {{ item.disponible ? 'Sí' : 'No' }}</p>
+
+    <button (click)="startEdit(item)">Editar</button>
+    <button (click)="deleteBicicleta(item.id)">Eliminar</button>
+  </div>
+</div>
+}
+
+@empty {
+<h2>No hay bicicletas</h2>
+}

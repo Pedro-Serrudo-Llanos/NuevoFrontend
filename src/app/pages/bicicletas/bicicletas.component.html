@@ -1,0 +1,75 @@
+<h2>Administrador de Bicicletas</h2>
+
+<button type="button" (click)="getBicicletas()">Actualizar Lista</button>
+
+<hr>
+
+<h3>{{ isEditing ? 'Editar Bicicleta' : 'Nueva Bicicleta' }}</h3>
+
+<form (ngSubmit)="isEditing ? putBicicleta() : postBicicleta()" #form="ngForm">
+
+  <label for="marca">Marca:</label>
+  <input 
+    id="marca"
+    type="text"
+    name="marca"
+    required
+    [(ngModel)]="bicicleta.marca">
+
+  <label for="tipo">Tipo:</label>
+  <input 
+    id="tipo"
+    type="text"
+    name="tipo"
+    required
+    [(ngModel)]="bicicleta.tipo">
+
+  <label for="precio">Precio:</label>
+  <input 
+    id="precio"
+    type="number"
+    name="precio"
+    required
+    [(ngModel)]="bicicleta.precio">
+
+  <label for="disponible">Disponible:</label>
+  <input 
+    id="disponible"
+    type="checkbox"
+    name="disponible"
+    [(ngModel)]="bicicleta.disponible">
+
+  <br><br>
+
+  <button type="submit" *ngIf="!isEditing">Agregar Bicicleta</button>
+  <button type="submit" *ngIf="isEditing">Actualizar Bicicleta</button>
+  <button type="button" *ngIf="isEditing" (click)="reset()">Cancelar</button>
+
+</form>
+
+<hr>
+
+<p>Lista de Bicicletas</p>
+
+@for (item of items; track item.id) {
+
+<div class="card">
+  <img src="img_avatar.png" alt="Avatar" style="width:100%">
+
+  <div class="container">
+    <h4><b>{{ item.marca }}</b></h4>
+    <p>Tipo: {{ item.tipo }}</p>
+    <p>Precio: {{ item.precio }} Bs</p>
+    <p>Disponible: {{ item.disponible ? 'Sí' : 'No' }}</p>
+
+    <button (click)="getBicicletaById(item.id)">Ver Detalle</button>
+    <button (click)="startEdit(item)">Editar</button>
+    <button (click)="deleteBicicleta(item.id)">Eliminar</button>
+  </div>
+</div>
+
+}
+
+@empty {
+<h2>No hay bicicletas</h2>
+}
